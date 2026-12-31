@@ -7,9 +7,18 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# Allow requests from the React development server
+# Allow frontend requests from Vercel and localhost
+frontend_url = os.environ.get("FRONTEND_URL", "")
+
+allowed_origins = [
+    "http://localhost:5173",
+    frontend_url
+]
+
 CORS(app, resources={
-    r"/api/*": {"origins": ["http://localhost:5173"]}
+    r"/api/*": {
+        "origins": [origin for origin in allowed_origins if origin]
+    }
 })
 
 DATABASE = os.path.join(
@@ -79,18 +88,15 @@ def create_enquiry():
     if len(quantity) > 100 or len(message) > 3000:
         return jsonify({"error": "Input is too long."}), 400
 
+    connection = None
+
     try:
         connection = get_db_connection()
 
         cursor = connection.execute("""
             INSERT INTO enquiries (
-                name,
-                phone,
-                email,
-                product,
-                quantity,
-                message,
-                created_at
+                name, phone, email, product,
+                quantity, message, created_at
             )
             VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (
@@ -104,13 +110,11 @@ def create_enquiry():
         ))
 
         connection.commit()
-        enquiry_id = cursor.lastrowid
-        connection.close()
 
         return jsonify({
             "success": True,
             "message": "Enquiry saved successfully!",
-            "enquiry_id": enquiry_id
+            "enquiry_id": cursor.lastrowid
         }), 201
 
     except sqlite3.Error:
@@ -119,21 +123,9 @@ def create_enquiry():
             "error": "Unable to save enquiry. Please try again."
         }), 500
 
-
-@app.route("/api/enquiries", methods=["GET"])
-def get_enquiries():
-    connection = get_db_connection()
-
-    enquiries = connection.execute("""
-        SELECT * FROM enquiries
-        ORDER BY id DESC
-    """).fetchall()
-
-    connection.close()
-
-    return jsonify([
-        dict(enquiry) for enquiry in enquiries
-    ])
+    finally:
+        if connection:
+            connection.close()
 
 
 initialize_database()
@@ -141,7 +133,7 @@ initialize_database()
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
     )
