@@ -29,8 +29,8 @@ function About() {
           <h2>Packaging with a natural point of view.</h2>
 
           <p>
-            KRAFT & CO. focuses on brown kraft paper bags that
-            combine practical everyday use with a clean and
+            Shree Guru Raghavendra focuses on brown kraft paper bags
+            that combine practical everyday use with a clean and
             attractive appearance.
           </p>
 

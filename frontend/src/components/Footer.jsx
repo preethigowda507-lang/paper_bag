@@ -6,7 +6,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-main">
         <div>
-          <h2>KRAFT & CO.</h2>
+          <h2>shree Guru Raghavendra</h2>
           <p>Thoughtful packaging. Natural impressions.</p>
         </div>
 
@@ -28,9 +28,18 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} KRAFT & CO.</span>
-        <span>Made for better everyday packaging.</span>
-      </div>
+        <span>© Shree Guru Raghavendra</span>
+         <a href="tel:+917353105057">
+          +91 73531 05057
+        </a>
+
+        <a href="https://wa.me/917353105057" target="_blank" rel="noreferrer">
+          WhatsApp
+        </a>
+
+        <a href="mailto:shreegururaghavendracraft0517@gmail.com">
+          shreegururaghavendracraft0517@gmail.com
+        </a>      </div>
     </footer>
   );
 }

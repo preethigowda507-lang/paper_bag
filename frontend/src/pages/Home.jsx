@@ -9,7 +9,7 @@ function Home() {
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">
-            NATURAL MATERIALS. TIMELESS DESIGN.
+            SHREE GURU RAGHAVENDRA
           </span>
 
           <h1>
@@ -66,9 +66,9 @@ function Home() {
         </h2>
 
         <p>
-          From retail stores to everyday shopping, our brown kraft
-          paper bags offer practical packaging with a clean,
-          understated appearance.
+          Shree Guru Raghavendra offers brown kraft paper bags
+          for retail stores, shops and everyday businesses.
+          Practical packaging with a clean, understated appearance.
         </p>
       </section>
 

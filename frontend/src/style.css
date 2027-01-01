@@ -426,6 +426,15 @@ footer a {
 footer a:hover {
   color: #d2ad7e;
 }
+.footer p,
+.footer a {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.footer a {
+  width: fit-content;
+}
 
 /* =========================================
    9. ANIMATIONS
@@ -891,7 +900,7 @@ footer a:hover {
 }
 
 /* =========================================
-   KRAFT & CO. - INNER PAGE DESIGN
+   SHREE GURU RAGHAVENDRA - INNER PAGE DESIGN
 ========================================= */
 
 .page {

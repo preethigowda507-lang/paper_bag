@@ -1,11 +1,8 @@
 
 import React, { useState } from "react";
 
-const API_URL =
-  const API_URL = "https://paper-bag-jjyy.onrender.com";
-
-const WHATSAPP_NUMBER =
-  import.meta.env.VITE_WHATSAPP_NUMBER || "";
+const API_URL = "https://paper-bag-jjyy.onrender.com";
+const WHATSAPP_NUMBER = "917353105057";
 
 function Contact() {
   const [form, setForm] = useState({
@@ -50,7 +47,7 @@ function Contact() {
       setStatus("Your enquiry was saved successfully!");
 
       const whatsappMessage = `
-Hello KRAFT & CO.,
+Hello Shree Guru Raghavendra,
 
 I would like to enquire about your brown kraft paper bags.
 
@@ -62,17 +59,11 @@ Quantity: ${form.quantity || "Not specified"}
 Requirements: ${form.message}
       `.trim();
 
-      if (WHATSAPP_NUMBER) {
-        const whatsappURL =
-          `https://wa.me/${WHATSAPP_NUMBER}?text=` +
-          encodeURIComponent(whatsappMessage);
+      const whatsappURL =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=` +
+        encodeURIComponent(whatsappMessage);
 
-        window.location.href = whatsappURL;
-      } else {
-        setStatus(
-          "Enquiry saved! WhatsApp number has not been configured yet."
-        );
-      }
+      window.location.href = whatsappURL;
 
       setForm({
         name: "",
@@ -86,7 +77,7 @@ Requirements: ${form.message}
     } catch (error) {
       setStatus(
         error.message === "Failed to fetch"
-          ? "Could not connect to the server. Please check that Flask is running."
+          ? "Could not connect to the server. Please try again."
           : error.message
       );
     } finally {
@@ -124,6 +115,32 @@ Requirements: ${form.message}
             <span>01 — SHARE YOUR REQUIREMENT</span>
             <span>02 — WE RECEIVE YOUR ENQUIRY</span>
             <span>03 — CONNECT THROUGH WHATSAPP</span>
+          </div>
+
+          <div className="contact-details">
+            <h3>Contact Details</h3>
+
+            <p>
+              Phone: <a href="tel:+917353105057">+91 73531 05057</a>
+            </p>
+
+            <p>
+              WhatsApp:{" "}
+              <a
+                href="https://wa.me/917353105057"
+                target="_blank"
+                rel="noreferrer"
+              >
+                +91 73531 05057
+              </a>
+            </p>
+
+            <p>
+              Email:{" "}
+              <a href="mailto:shreegururaghavendracraft0517@gmail.com">
+                shreegururaghavendracraft0517@gmail.com
+              </a>
+            </p>
           </div>
         </div>
 
@@ -174,7 +191,7 @@ Requirements: ${form.message}
             <option value="">Select a product</option>
             <option value="Kraft Shopping Bags">Kraft Shopping Bags</option>
             <option value="Kraft Handle Bags">Kraft Handle Bags</option>
-            <option value="Kraft Carry Bags">Kraft Carry Bags</option>
+            <option value="Kraft Carry Bags">Sos paper Bags</option>
             <option value="Other Brown Kraft Bags">
               Other Brown Kraft Bags
             </option>

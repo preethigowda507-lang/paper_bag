@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 
@@ -6,13 +7,14 @@ function Navbar() {
     <header className="navbar">
       <Link to="/" className="brand">
         <img
-  src="/images/logo.png"
-  alt="Kraft & Co. logo"
-  className="brand-logo"
-/>
+          src="/images/logo.png"
+          alt="Shree Guru Raghavendra logo"
+          className="brand-logo"
+        />
 
         <span>
-          KRAFT <span className="brand-light">& CO.</span>
+          SHREE GURU
+          <span className="brand-light"> RAGHAVENDRA</span>
           <small>PACKAGING WITH PURPOSE</small>
         </span>
       </Link>
